@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.4](https://github.com/compliance-framework/plugin-github-settings-policies/compare/v0.4.3...v0.4.4) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** bump opa to v1.23.0 ([#25](https://github.com/compliance-framework/plugin-github-settings-policies/issues/25)) ([e6902ec](https://github.com/compliance-framework/plugin-github-settings-policies/commit/e6902ecef10af1839c9f0459fe2b4436f303e99d))
+
 ## [0.4.3](https://github.com/compliance-framework/plugin-github-settings-policies/compare/v0.4.2...v0.4.3) (2026-12-02)
 
 
