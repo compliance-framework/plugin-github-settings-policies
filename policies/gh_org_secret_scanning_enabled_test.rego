@@ -65,17 +65,17 @@ test_violate_when_no_default_configs if {
 
 test_skip_when_default_configs_missing if {
 	count(violation) == 0 with input as {}
-	skip_reason == "Default security configuration data is unavailable (token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {}
+	skip_reason == "Default security configuration data is unavailable (the plugin version may not collect it, or the token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {}
 }
 
 test_skip_when_default_configs_null if {
 	count(violation) == 0 with input as {"default_security_configs": null}
-	skip_reason == "Default security configuration data is unavailable (token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {"default_security_configs": null}
+	skip_reason == "Default security configuration data is unavailable (the plugin version may not collect it, or the token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {"default_security_configs": null}
 }
 
 test_skip_when_default_configs_not_a_list if {
 	count(violation) == 0 with input as {"default_security_configs": {}}
-	skip_reason == "Default security configuration data is unavailable (token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {"default_security_configs": {}}
+	skip_reason == "Default security configuration data is unavailable (the plugin version may not collect it, or the token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {"default_security_configs": {}}
 }
 
 test_violate_when_all_configs_have_secret_scanning_disabled if {
