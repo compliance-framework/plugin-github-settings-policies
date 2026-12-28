@@ -70,7 +70,6 @@
   ],
   "sso": {
     "enabled": true,
-    "enforced": true,
     "sso_url": "https://sso.example.com/saml/github",
     "idp_issuer": "https://sso.example.com"
   },
