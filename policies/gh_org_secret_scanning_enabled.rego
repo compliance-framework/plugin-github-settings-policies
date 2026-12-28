@@ -41,7 +41,12 @@ risk_templates := [{
 	},
 }]
 
-_default_security_configs := object.get(input, "default_security_configs", [])
+_default_security_configs := object.get(input, "default_security_configs", null)
+
+# An empty list is an answer from GitHub (no default is set); anything that is not a list is missing data.
+skip_reason := "Default security configuration data is unavailable (token may lack permissions), cannot evaluate secret scanning for new repositories" if {
+	not is_array(_default_security_configs)
+}
 
 _secret_scanning_enabled_for_all_new_repos if {
 	some config in _default_security_configs
@@ -71,6 +76,7 @@ _secret_scanning_config_summary := summary if {
 }
 
 violation[{"description": sprintf("Secret scanning is not enabled for all new repositories. Expected: an 'all' default configuration with secret_scanning = 'enabled', or enabled defaults for both public and private/internal repositories. Current state: %v", [_secret_scanning_config_summary]), "id": "secret_scanning_not_default"}] if {
+	not skip_reason
 	not _secret_scanning_enabled_for_all_new_repos
 }
 

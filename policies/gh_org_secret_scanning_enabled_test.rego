@@ -59,11 +59,23 @@ test_violate_when_private_internal_config_has_secret_scanning_disabled if {
 }
 
 test_violate_when_no_default_configs if {
-	count(violation) > 0 with input as {"default_security_configs": []}
+	{v.id | some v in object.keys(violation)} == {"secret_scanning_not_default"} with input as {"default_security_configs": []}
+	not skip_reason with input as {"default_security_configs": []}
 }
 
-test_violate_when_default_configs_missing if {
-	count(violation) > 0 with input as {}
+test_skip_when_default_configs_missing if {
+	count(violation) == 0 with input as {}
+	skip_reason == "Default security configuration data is unavailable (token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {}
+}
+
+test_skip_when_default_configs_null if {
+	count(violation) == 0 with input as {"default_security_configs": null}
+	skip_reason == "Default security configuration data is unavailable (token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {"default_security_configs": null}
+}
+
+test_skip_when_default_configs_not_a_list if {
+	count(violation) == 0 with input as {"default_security_configs": {}}
+	skip_reason == "Default security configuration data is unavailable (token may lack permissions), cannot evaluate secret scanning for new repositories" with input as {"default_security_configs": {}}
 }
 
 test_violate_when_all_configs_have_secret_scanning_disabled if {
@@ -98,4 +110,21 @@ test_violation_includes_config_details if {
 	some entry, _ in v
 	contains(entry.description, "Baseline Security Profile")
 	contains(entry.description, "secret_scanning: disabled")
+}
+
+test_no_skip_when_default_configs_present if {
+	not skip_reason with input as {"default_security_configs": [{
+		"default_for_new_repos": "all",
+		"configuration": {
+			"name": "Baseline Security Profile",
+			"secret_scanning": "enabled",
+		},
+	}]}
+	not skip_reason with input as {"default_security_configs": [{
+		"default_for_new_repos": "all",
+		"configuration": {
+			"name": "Baseline Security Profile",
+			"secret_scanning": "disabled",
+		},
+	}]}
 }
