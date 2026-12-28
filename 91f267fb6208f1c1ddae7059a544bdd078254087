@@ -1,0 +1,2 @@
+lisa-addressed:
+- [REGO-INPUT-001] `_sso_enabled` reads input.sso.enabled through object.get with default false. No `== true`: Regal flags it as superfluous-object-get.
