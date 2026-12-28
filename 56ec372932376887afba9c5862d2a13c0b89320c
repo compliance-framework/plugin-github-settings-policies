@@ -1,0 +1,5 @@
+lisa-design:
+- Decided by the maintainer: the SAML SSO policy checks only `input.sso.enabled`, i.e. that an identity provider is configured for the organization. It does not check enforcement.
+- Why: GitHub exposes SAML enforcement only through the enterprise account (GraphQL Enterprise.ownerInfo.samlIdentityProviderSettingOrganizations), to enterprise owners. The collector reads the organization, which does not expose it.
+- Do not require `enforced` again unless the collector starts reading it from the enterprise.
+- The violation id stays `sso_not_enabled`, and `sso: null` still skips the check.
