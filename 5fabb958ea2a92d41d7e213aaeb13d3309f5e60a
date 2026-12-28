@@ -1,0 +1,4 @@
+lisa-design:
+- Missing data is not a finding: default_security_configs absent or null sets skip_reason and reports no violation, in both security configuration policies (maintainer decision). `[]` is an answer from GitHub (no default is set) and stays a violation.
+- `not is_array(...)` rather than `== null`: a value of another type would make count() undefined and turn into a silent pass, so it is treated as unavailable too.
+- Accepted effect: collectors that never send the key go from an always-failing result to skipped. Violation ids, risk template names and package names are unchanged because ids are seeded with them.
