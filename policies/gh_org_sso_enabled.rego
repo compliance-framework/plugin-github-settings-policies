@@ -1,9 +1,9 @@
 package compliance_framework.sso_enabled
 
 risk_templates := [{
-	"name": "SAML SSO not enforced for the organization",
-	"title": "Absence of SSO Enforcement Bypasses Centralized Identity Governance",
-	"statement": "Without SAML Single Sign-On (SSO) enforcement, organization members can authenticate to GitHub using personal credentials that are independent of the organization's identity provider (IdP). This means that off-boarded employees may retain access after their IdP account is disabled, multi-factor authentication enforcement may be inconsistent, and access auditing is fragmented across GitHub and the IdP. Enforcing SAML SSO ensures that every GitHub session is authenticated through the organization's controlled identity provider, enabling centralized access governance, consistent MFA enforcement, and reliable off-boarding.",
+	"name": "SAML SSO not enabled for the organization",
+	"title": "Absence of SAML SSO Prevents Centralized Identity Governance",
+	"statement": "Without SAML Single Sign-On (SSO), organization members authenticate to GitHub using personal credentials that are independent of the organization's identity provider (IdP). This means that off-boarded employees may retain access after their IdP account is disabled, multi-factor authentication may be applied inconsistently, and access auditing is fragmented across GitHub and the IdP. Configuring an identity provider for the organization is the prerequisite for centralized access governance, consistent MFA, and reliable off-boarding.",
 	"likelihood_hint": "high",
 	"impact_hint": "high",
 	"violation_ids": ["sso_not_enabled"],
@@ -28,43 +28,33 @@ risk_templates := [{
 		},
 	],
 	"remediation": {
-		"title": "Enable and enforce SAML SSO for the GitHub organization",
-		"description": "Configure SAML Single Sign-On for the organization and enforce it so that all members must authenticate via the organization's identity provider. This ensures access is tied to the central IdP lifecycle, enabling reliable off-boarding and consistent MFA.",
+		"title": "Enable SAML SSO for the GitHub organization",
+		"description": "Configure SAML Single Sign-On for the organization with the organization's identity provider. Then require it for all members, so that access is tied to the central IdP lifecycle, enabling reliable off-boarding and consistent MFA. This policy only verifies that SAML SSO is enabled; it does not verify that it is required for all members, so confirm that in the organization settings.",
 		"tasks": [
 			{"title": "Navigate to Organization Settings > Authentication security > SAML single sign-on"},
 			{"title": "Configure your SAML IdP (e.g., Okta, Azure AD, Google Workspace) with the GitHub SSO endpoint"},
-			{"title": "Enable SAML SSO and test authentication with a small group before enforcing"},
-			{"title": "Enable 'Require SAML SSO authentication' to enforce for all members"},
+			{"title": "Enable SAML SSO and test authentication with a small group before requiring it"},
+			{"title": "Enable 'Require SAML SSO authentication' for all members (recommended; not verified by this policy)"},
 			{"title": "Communicate the SSO requirement and migration timeline to all organization members"},
 			{"title": "Verify that IdP de-provisioning triggers GitHub access revocation"},
 		],
 	},
 }]
 
-_sso := object.get(input, "sso", {})
-
-skip_reason := "SSO configuration data is unavailable (token may lack permissions), cannot evaluate SSO enforcement status" if {
+skip_reason := "SSO configuration data is unavailable (token may lack permissions), cannot evaluate whether SAML SSO is enabled" if {
 	input.sso == null
 }
 
-_sso_enabled := object.get(_sso, "enabled", false) if {
-	_sso != null
-}
-
-_sso_enforced := object.get(_sso, "enforced", false) if {
-	_sso != null
-}
-
-_sso_enabled_and_enforced if {
-	_sso_enabled
-	_sso_enforced
-}
+# Checks only that an identity provider is configured, not that members must use it.
+# GitHub exposes SAML enforcement only through the enterprise account, to enterprise owners,
+# and the plugin reads the organization.
+_sso_enabled if input.sso.enabled == true
 
 violation[{"id": "sso_not_enabled"}] if {
 	not skip_reason
-	not _sso_enabled_and_enforced
+	not _sso_enabled
 }
 
-title := "SAML SSO is enabled and enforced for the organization"
-description := "The GitHub organization must have SAML Single Sign-On enabled and enforced to ensure all member access is authenticated through the organization's centralized identity provider."
+title := "SAML SSO is enabled for the organization"
+description := "The GitHub organization must have SAML Single Sign-On enabled, so that member access can be authenticated through the organization's centralized identity provider. Whether SSO is required for all members is not checked."
 remarks := "More information: https://docs.github.com/en/organizations/managing-saml-single-sign-on-for-your-organization/about-identity-and-access-management-with-saml-single-sign-on"

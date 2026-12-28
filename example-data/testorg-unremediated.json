@@ -72,7 +72,6 @@
   "teams": [],
   "sso": {
     "enabled": false,
-    "enforced": false,
     "sso_url": "",
     "idp_issuer": ""
   },
