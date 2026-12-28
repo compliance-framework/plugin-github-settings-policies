@@ -3,3 +3,6 @@ lisa-design:
 - Why: GitHub exposes SAML enforcement only through the enterprise account (GraphQL Enterprise.ownerInfo.samlIdentityProviderSettingOrganizations), to enterprise owners. The collector reads the organization, which does not expose it.
 - Do not require `enforced` again unless the collector starts reading it from the enterprise.
 - The violation id stays `sso_not_enabled`, and `sso: null` still skips the check.
+
+lisa-selfreview:
+- [pass 1, must-fix, REGO-INPUT-001] policies/gh_org_sso_enabled.rego `_sso_enabled`: bare access to optional nested input.sso.enabled; use object.get with a default.
