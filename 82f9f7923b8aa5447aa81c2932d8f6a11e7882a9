@@ -1,0 +1,3 @@
+lisa-design:
+- The risk template keeps its original name, "SAML SSO not enforced for the organization", on purpose. The agent seeds the template id from type, name, package and policy file, so a rename creates a new template and duplicate risks in existing setups. The name still holds whenever the violation fires: without SAML SSO there is no enforcement either.
+- The template title, statement and remediation, and the policy title and description, are not part of any id, so they can change.
