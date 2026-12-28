@@ -60,7 +60,7 @@ risk_templates := [
 			"description": "Update the GitHub organization data collector or input mapping so the policy receives the current list of organization owners. Re-run the policy after owner telemetry is present to verify that the owner count is compliant.",
 			"tasks": [
 				{"title": "Verify that the GitHub token can read organization owner membership"},
-				{"title": "Populate the input owners field with current organization owners"},
+				{"title": "Populate the input members field with current organization owners"},
 				{"title": "Re-run the owner-count policy after collection succeeds"},
 				{"title": "Review the collected owner list for stale or unnecessary owner access"},
 			],
@@ -68,7 +68,13 @@ risk_templates := [
 	},
 ]
 
-_owners := object.get(input, "owners", [])
+# The plugin sends the owners as `members`: GitHub's "list organization members" response,
+# requested with role=admin. There is no `owners` input, so don't rename this.
+# Anything but an array (absent, null) counts as no data: count(null) is undefined and
+# would pass silently.
+default _owners := []
+
+_owners := input.members if is_array(input.members)
 
 violation[{"id": "owners_missing"}] if {
 	count(_owners) == 0
