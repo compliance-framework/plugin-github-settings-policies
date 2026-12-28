@@ -1,7 +1,8 @@
 package compliance_framework.sso_enabled
 
 risk_templates := [{
-	# The agent derives the template's id from the name: renaming it creates a new template and duplicate risks.
+	# The agent derives the template's id from the name and the policy file path: renaming it creates a new
+	# template, and duplicate risks, in setups where that path stays the same.
 	"name": "SAML SSO not enforced for the organization",
 	"title": "Absence of SAML SSO Prevents Centralized Identity Governance",
 	"statement": "Without SAML Single Sign-On (SSO), organization members authenticate to GitHub using personal credentials that are independent of the organization's identity provider (IdP). This means that off-boarded employees may retain access after their IdP account is disabled, multi-factor authentication may be applied inconsistently, and access auditing is fragmented across GitHub and the IdP. Configuring an identity provider for the organization is the prerequisite for centralized access governance, consistent MFA, and reliable off-boarding.",
