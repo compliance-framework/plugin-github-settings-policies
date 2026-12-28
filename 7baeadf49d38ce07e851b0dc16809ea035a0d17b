@@ -3,3 +3,6 @@ lisa-design:
 - The old `owners` key is not read as a fallback: no collector version ever sent it, and a test pins that it gives `owners_missing`.
 - Anything but an array (absent, null) counts as missing data, because count(null) is undefined in Rego and would pass silently.
 - Package name, violation ids (owners_missing, too_many_owners), the limit of 5, title and description stay as they are.
+
+lisa-selfreview:
+- Pass 1: approve, no findings on the diff (core + rego-policy rules). Seen, pre-existing and out of scope: no METADATA block (REGO-META-001), literal limit of 5 (REGO-DATA-002), policies not listed in the README (REGO-README-001).
