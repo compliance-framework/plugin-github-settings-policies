@@ -60,7 +60,7 @@
     "secret_scanning_push_protection_custom_link": null,
     "secret_scanning_validity_checks_enabled": false
   },
-  "owners": [
+  "members": [
     {"login": "admin-user-1", "id": 1001},
     {"login": "admin-user-2", "id": 1002},
     {"login": "admin-user-3", "id": 1003},
