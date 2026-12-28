@@ -1,0 +1,5 @@
+lisa-design:
+- The policy is fixed, not the plugin: the input keeps GitHub's own name for the data, `members` (the "list organization members" response, requested by the plugin with role=admin). Do not rename it to `owners` and do not add an `owners` alias to the collector. Decided by the maintainer.
+- The old `owners` key is not read as a fallback: no collector version ever sent it, and a test pins that it gives `owners_missing`.
+- Anything but an array (absent, null) counts as missing data, because count(null) is undefined in Rego and would pass silently.
+- Package name, violation ids (owners_missing, too_many_owners), the limit of 5, title and description stay as they are.
