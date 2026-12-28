@@ -48,7 +48,7 @@ skip_reason := "SSO configuration data is unavailable (token may lack permission
 # Checks only that an identity provider is configured, not that members must use it.
 # GitHub exposes SAML enforcement only through the enterprise account, to enterprise owners,
 # and the plugin reads the organization.
-_sso_enabled if input.sso.enabled == true
+_sso_enabled := object.get(input, ["sso", "enabled"], false)
 
 violation[{"id": "sso_not_enabled"}] if {
 	not skip_reason
