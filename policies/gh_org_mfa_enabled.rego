@@ -41,8 +41,16 @@ risk_templates := [{
 	},
 }]
 
+_two_factor_requirement_enabled := object.get(input, ["settings", "two_factor_requirement_enabled"], null)
+
+# GitHub may leave the field out or send null; anything that is not a boolean is missing data.
+skip_reason := "Two-factor requirement data is unavailable (the plugin could not read it, or the token may lack permissions), cannot evaluate whether two-factor authentication is required" if {
+	not is_boolean(_two_factor_requirement_enabled)
+}
+
 violation[{"id": "mfa_not_enforced"}] if {
-	input.settings.two_factor_requirement_enabled == false
+	not skip_reason
+	_two_factor_requirement_enabled == false
 }
 
 title := "Two Factor Authentication is required at an organization level"
