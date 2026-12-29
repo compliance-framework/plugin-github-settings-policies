@@ -35,17 +35,25 @@ risk_templates := [{
 	},
 }]
 
+_teams := object.get(input, "teams", null)
+
+# An empty list is an answer from GitHub (the organization has no teams); anything that is not a list is missing data.
+skip_reason := "Team data is unavailable (the plugin could not read it, or the token may lack permissions), cannot evaluate whether a security team exists" if {
+	not is_array(_teams)
+}
+
 _team_with_security if {
-	some team in input.teams
+	some team in _teams
 	contains(lower(team.name), "security")
 }
 
 _team_with_security if {
-	some team in input.teams
+	some team in _teams
 	contains(lower(team.description), "security")
 }
 
 violation[{"id": "no_security_team"}] if {
+	not skip_reason
 	not _team_with_security
 }
 

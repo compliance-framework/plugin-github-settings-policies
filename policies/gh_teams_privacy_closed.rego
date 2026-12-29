@@ -33,8 +33,16 @@ risk_templates := [{
 	},
 }]
 
+_teams := object.get(input, "teams", null)
+
+# An empty list is an answer from GitHub (the organization has no teams); anything that is not a list is missing data.
+skip_reason := "Team data is unavailable (the plugin could not read it, or the token may lack permissions), cannot evaluate team visibility" if {
+	not is_array(_teams)
+}
+
 violation[{"id": "team_not_closed"}] if {
-	some team in input.teams
+	not skip_reason
+	some team in _teams
 	team.privacy != "closed"
 }
 
