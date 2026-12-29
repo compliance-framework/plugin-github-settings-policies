@@ -1,0 +1,5 @@
+lisa-design:
+- teams: only a value that is not a list is skipped. An empty list is an answer from GitHub and stays judged, as in secret_scanning.
+- mfa_enabled skips on anything that is not a boolean instead of failing closed: GitHub documents the field as optional and nullable, so a missing value says nothing about the setting.
+- Packages, titles, violation ids, risk template names and file names are unchanged because the agent derives ids from them.
+- Out of scope: a team without privacy, and all other policies.
