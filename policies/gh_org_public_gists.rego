@@ -9,7 +9,7 @@ risk_templates := [{
 	"violation_ids": ["public_gists_exist"],
 }]
 
-_public_gists := object.get(input, ["settings", "public_gist"], null)
+_public_gists := object.get(input, ["settings", "public_gists"], null)
 
 violation[{"id": "public_gists_exist"}] if {
 	is_number(_public_gists)
