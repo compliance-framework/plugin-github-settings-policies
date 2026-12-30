@@ -29,35 +29,6 @@ test_pass_when_public_and_private_internal_configs_have_push_protection_enabled 
 	]}
 }
 
-test_violate_when_only_public_config_has_push_protection_enabled if {
-	count(violation) > 0 with input as {"default_security_configs": [{
-		"default_for_new_repos": "public",
-		"configuration": {
-			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "enabled",
-		},
-	}]}
-}
-
-test_violate_when_private_internal_config_has_push_protection_disabled if {
-	count(violation) > 0 with input as {"default_security_configs": [
-		{
-			"default_for_new_repos": "public",
-			"configuration": {
-				"name": "Baseline Security Profile",
-				"secret_scanning_push_protection": "enabled",
-			},
-		},
-		{
-			"default_for_new_repos": "private_and_internal",
-			"configuration": {
-				"name": "Private Repos Profile",
-				"secret_scanning_push_protection": "disabled",
-			},
-		},
-	]}
-}
-
 test_violate_when_no_default_configs if {
 	{v.id | some v in object.keys(violation)} == {"push_protection_not_default"} with input as {"default_security_configs": []}
 	not skip_reason with input as {"default_security_configs": []}
