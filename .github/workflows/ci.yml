@@ -37,6 +37,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: compliance-framework/${{ env.PLUGIN }}
+          ref: 2b6def7e46ca4d1148bc1833975a2101ae60b702 # only for this test
           path: .plugin
           persist-credentials: false
       - name: Say which commit of the plugin this is
