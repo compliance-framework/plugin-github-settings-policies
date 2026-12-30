@@ -1,0 +1,13 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_org_public_gists-pass
+  description: There are none, as in the baseline
+extends: baseline
+# What is different from the plugin's baseline. Most policies pass on the baseline as it is, and need nothing here.
+state: {}
+check:
+  id: gh_org_public_gists
+  outcome: pass
+  subject:
+    organization: example-org

@@ -1,0 +1,27 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_org_public_gists-unreadable
+  description: The organization cannot be read
+extends: baseline
+# The call that brings the data of the policy fails. The policy may then not pass. These are the calls of
+# the plugin, with the statuses that each can fail with:
+#   orgs/get (401, 403, 404)
+#   orgs/list-members (401, 403, 404, 422)
+#   teams/list (401, 403, 404)
+#   code-security/get-default-configurations (401, 403, 404)
+#   Query.organization (401)
+faults:
+  - { kind: status, op: orgs/get, status: 403 }
+# Some vendors give an answer without the fields that a credential may not see. To play that, write this in the place of
+# faults, and as: limited under check. The areas are administration, members.
+# auth:
+#   - { token: limited, permissions: { administration: none } }
+check:
+  id: gh_org_public_gists
+  # skip: the skip_reason of the policy holds. not-sent: the plugin sends nothing of the policy after this failure.
+  # fail: the policy is meant to fail when nobody knows. Add agent: fails below when the plugin ends with an error.
+  outcome: not-sent
+  agent: fails
+  subject:
+    organization: example-org

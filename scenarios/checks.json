@@ -121,6 +121,14 @@
       "violations": [
         "no_security_team"
       ]
+    },
+    {
+      "id": "gh_org_public_gists",
+      "package": "compliance_framework.public_gists",
+      "subject": "organization",
+      "violations": [
+        "public_gists_exist"
+      ]
     }
   ]
 }
