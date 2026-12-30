@@ -34,17 +34,17 @@ skip_reason := "Default security configuration data is unavailable (the plugin v
 _push_protection_enabled_for_all_new_repos if {
 	some config in _default_security_configs
 	config.default_for_new_repos == "all"
-	config.configuration.secret_scanning_push_protection == "enabled"
+	config.configuration.push_protection == "enabled"
 }
 
 _push_protection_enabled_for_all_new_repos if {
 	some public_config in _default_security_configs
 	public_config.default_for_new_repos == "public"
-	public_config.configuration.secret_scanning_push_protection == "enabled"
+	public_config.configuration.push_protection == "enabled"
 
 	some private_config in _default_security_configs
 	private_config.default_for_new_repos == "private_and_internal"
-	private_config.configuration.secret_scanning_push_protection == "enabled"
+	private_config.configuration.push_protection == "enabled"
 }
 
 _push_protection_config_summary := summary if {
@@ -54,7 +54,7 @@ _push_protection_config_summary := summary if {
 
 _push_protection_config_summary := summary if {
 	count(_default_security_configs) > 0
-	entries := [sprintf("'%v' (default_for_new_repos: %v, secret_scanning_push_protection: %v)", [c.configuration.name, c.default_for_new_repos, c.configuration.secret_scanning_push_protection]) | some c in _default_security_configs]
+	entries := [sprintf("'%v' (default_for_new_repos: %v, secret_scanning_push_protection: %v)", [c.configuration.name, c.default_for_new_repos, c.configuration.push_protection]) | some c in _default_security_configs]
 	summary := sprintf("Default security configurations found: [%v]", [concat(", ", entries)])
 }
 
