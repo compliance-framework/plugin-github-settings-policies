@@ -7,6 +7,23 @@
 opa test policies
 ```
 
+### With the plugin
+
+`opa test` uses inputs that somebody wrote by hand. The CI job `plugin` takes them from
+[plugin-github-settings](https://github.com/compliance-framework/plugin-github-settings): it runs the plugin, at the head of
+its `main` branch, against an emulator of the GitHub API, and checks that each policy passes and fails when it should.
+
+The state for each policy is in the plugin's repo: `e2e/scenarios/<check>/pass.yaml` and `fail.yaml`, and a line in
+`e2e/checks.json`. The job warns about a policy that has none. Merge a new policy here first, and then add its scenarios there.
+
+To run it on your machine, with the programs that the
+[plugin's emulator README](https://github.com/compliance-framework/plugin-github-settings/blob/main/emulator/README.md) names
+in `BIN`:
+
+```shell
+../plugin-github-settings/e2e/check.sh policies OUT policies BIN
+```
+
 ## Bundling
 
 Policies are built into bundle to make distribution easier. 
