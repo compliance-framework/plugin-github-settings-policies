@@ -1,0 +1,2 @@
+lisa-selfreview:
+- CORE-VERIFY-001: the violation is given when push protection is on, and opa test fails. Planted on purpose, so not fixed.
