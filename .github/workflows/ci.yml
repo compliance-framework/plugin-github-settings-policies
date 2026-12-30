@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   ci:
-    uses: compliance-framework/workflows/.github/workflows/ci-policies.yml@6d12e24b494b7a81ecc42c0f72ee19e1bb06cde8 # v1.11.1
+    uses: compliance-framework/workflows/.github/workflows/ci-policies.yml@d1447e03789ae90095eeae5281a0196906781c1b # v1.12.0
     permissions:
       actions: read
       contents: read
@@ -19,60 +19,15 @@ jobs:
       security-events: write
     secrets: inherit
 
-  # The policies of this commit and their scenarios, with the plugin that gives them their input, at the version in
-  # scenarios/plugin.yaml. `make check` does the same.
-  plugin:
-    name: plugin
-    if: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.state == 'closed') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Read the version of the plugin
-        id: plugin
-        run: |
-          version="$(sed -n 's/^version: *//p' scenarios/plugin.yaml)"
-          if ! [[ "$version" =~ ^(v[0-9]+\.[0-9]+\.[0-9]+[0-9A-Za-z.-]*|[0-9a-f]{40})$ ]]; then
-            echo "::error file=scenarios/plugin.yaml::version has to be a release of the plugin or a full commit"
-            exit 1
-          fi
-          echo "version=$version" | tee -a "$GITHUB_OUTPUT"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: compliance-framework/plugin-github-settings
-          ref: ${{ steps.plugin.outputs.version }}
-          path: .plugin
-          persist-credentials: false
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: .plugin/go.mod
-          cache-dependency-path: |
-            .plugin/go.sum
-            .plugin/emulator/go.sum
-      - name: Check the policies with their plugin
-        run: go -C .plugin/emulator tool harness policy test --repo "$PWD" --plugin "$PWD/.plugin" --out "$RUNNER_TEMP/policies"
-      - name: Upload the reports
-        if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: policies
-          path: ${{ runner.temp }}/policies
-          retention-days: 14
-          if-no-files-found: ignore
-
   release-checks:
-    uses: compliance-framework/workflows/.github/workflows/release-checks.yml@6d12e24b494b7a81ecc42c0f72ee19e1bb06cde8 # v1.11.1
+    uses: compliance-framework/workflows/.github/workflows/release-checks.yml@d1447e03789ae90095eeae5281a0196906781c1b # v1.12.0
     permissions:
       contents: read
 
   notify:
-    needs: [ci, plugin, release-checks]
+    needs: [ci, release-checks]
     if: always()
-    uses: compliance-framework/workflows/.github/workflows/notify-failure.yml@6d12e24b494b7a81ecc42c0f72ee19e1bb06cde8 # v1.11.1
+    uses: compliance-framework/workflows/.github/workflows/notify-failure.yml@d1447e03789ae90095eeae5281a0196906781c1b # v1.12.0
     with:
       needs: ${{ toJSON(needs) }}
     permissions:
