@@ -1,0 +1,3 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: PolicyPlugin
+version: 7d93744215c0c0d76731096941a12d411a221a40

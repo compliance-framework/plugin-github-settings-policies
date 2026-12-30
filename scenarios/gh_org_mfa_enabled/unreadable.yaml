@@ -1,0 +1,15 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_org_mfa_enabled-unreadable
+  description: The token may not see the two-factor requirement, which GitHub then leaves out
+extends: baseline
+auth:
+  - { token: limited, permissions: { administration: none } }
+check:
+  id: gh_org_mfa_enabled
+  outcome: skip
+  agent: fails
+  as: limited
+  subject:
+    organization: example-org

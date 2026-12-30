@@ -1,0 +1,126 @@
+{
+  "apiVersion": "harness.ccf.dev/v1alpha1",
+  "kind": "PolicyChecks",
+  "plugin": "plugin-github-settings",
+  "repo": "plugin-github-settings-policies",
+  "subjects": [
+    {
+      "type": "organization",
+      "identityLabels": [
+        "organization"
+      ],
+      "labels": [
+        "provider",
+        "type"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "gh_org_default_repo_permission",
+      "package": "compliance_framework.default_repo_permission",
+      "subject": "organization",
+      "violations": [
+        "default_permission_too_permissive"
+      ]
+    },
+    {
+      "id": "gh_org_ip_allowlist_enabled",
+      "package": "compliance_framework.ip_allowlist_enabled",
+      "subject": "organization",
+      "violations": [
+        "ip_allowlist_not_configured"
+      ]
+    },
+    {
+      "id": "gh_org_members_can_create_repos",
+      "package": "compliance_framework.members_can_create_repos",
+      "subject": "organization",
+      "violations": [
+        "members_can_create_repos"
+      ]
+    },
+    {
+      "id": "gh_org_mfa_enabled",
+      "package": "compliance_framework.mfa_enabled",
+      "subject": "organization",
+      "violations": [
+        "mfa_not_enforced"
+      ]
+    },
+    {
+      "id": "gh_org_owner_count",
+      "package": "compliance_framework.owner_count",
+      "subject": "organization",
+      "violations": [
+        "owners_missing",
+        "too_many_owners"
+      ]
+    },
+    {
+      "id": "gh_org_public_repos",
+      "package": "compliance_framework.public_repos",
+      "subject": "organization",
+      "violations": [
+        "public_repos_present",
+        "public_gists_present"
+      ]
+    },
+    {
+      "id": "gh_org_secret_dependabot_alerts",
+      "package": "compliance_framework.dependabot_alerts",
+      "subject": "organization",
+      "violations": [
+        "dependabot_alerts_not_default"
+      ]
+    },
+    {
+      "id": "gh_org_secret_scanning_enabled",
+      "package": "compliance_framework.secret_scanning",
+      "subject": "organization",
+      "violations": [
+        "secret_scanning_not_default"
+      ]
+    },
+    {
+      "id": "gh_org_sso_enabled",
+      "package": "compliance_framework.sso_enabled",
+      "subject": "organization",
+      "violations": [
+        "sso_not_enabled"
+      ]
+    },
+    {
+      "id": "gh_org_team_based_access",
+      "package": "compliance_framework.team_based_access",
+      "subject": "organization",
+      "violations": [
+        "no_teams_configured"
+      ]
+    },
+    {
+      "id": "gh_org_web_commit_signoff",
+      "package": "compliance_framework.web_commit_signoff",
+      "subject": "organization",
+      "violations": [
+        "web_commit_signoff_not_required"
+      ]
+    },
+    {
+      "id": "gh_teams_privacy_closed",
+      "package": "compliance_framework.teams_privacy_closed",
+      "subject": "organization",
+      "violations": [
+        "team_not_closed"
+      ]
+    },
+    {
+      "id": "gh_teams_security_found",
+      "package": "compliance_framework.teams_security_found",
+      "subject": "organization",
+      "violations": [
+        "no_security_team"
+      ]
+    }
+  ]
+}

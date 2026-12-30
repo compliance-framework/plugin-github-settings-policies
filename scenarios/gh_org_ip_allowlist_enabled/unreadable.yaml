@@ -1,0 +1,15 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_org_ip_allowlist_enabled-unreadable
+  description: The IP allow list may not be seen by the token
+extends: baseline
+auth:
+  - { token: limited, permissions: { administration: none } }
+check:
+  id: gh_org_ip_allowlist_enabled
+  outcome: skip
+  agent: fails
+  as: limited
+  subject:
+    organization: example-org

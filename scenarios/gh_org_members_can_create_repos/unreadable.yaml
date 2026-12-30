@@ -1,0 +1,15 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_org_members_can_create_repos-unreadable
+  description: The token may not see whether members can create repositories, which GitHub then leaves out
+extends: baseline
+auth:
+  - { token: limited, permissions: { administration: none } }
+check:
+  id: gh_org_members_can_create_repos
+  outcome: fail
+  agent: fails
+  as: limited
+  subject:
+    organization: example-org
