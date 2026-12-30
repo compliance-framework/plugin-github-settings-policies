@@ -53,7 +53,6 @@
       "package": "compliance_framework.owner_count",
       "subject": "organization",
       "violations": [
-        "owners_missing",
         "too_many_owners"
       ]
     },

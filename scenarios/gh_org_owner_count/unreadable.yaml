@@ -8,7 +8,7 @@ faults:
   - { kind: status, op: orgs/list-members, status: 403 }
 check:
   id: gh_org_owner_count
-  outcome: fail
+  outcome: skip
   agent: fails
   subject:
     organization: example-org

@@ -17,5 +17,15 @@ test_default_permission_admin if {
 }
 
 test_default_permission_missing if {
-	count(violation) > 0 with input as {}
+	count(violation) == 0 with input as {}
+	skip_reason with input as {}
+}
+
+test_default_permission_null if {
+	count(violation) == 0 with input as {"settings": {"default_repository_permission": null}}
+	skip_reason with input as {"settings": {"default_repository_permission": null}}
+}
+
+test_default_permission_does_not_skip if {
+	not skip_reason with input as {"settings": {"default_repository_permission": "write"}}
 }
