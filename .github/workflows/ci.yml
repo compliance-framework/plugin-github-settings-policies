@@ -11,7 +11,7 @@ permissions: {}
 
 jobs:
   ci:
-    uses: compliance-framework/workflows/.github/workflows/ci-policies.yml@6d12e24b494b7a81ecc42c0f72ee19e1bb06cde8 # v1.11.1
+    uses: compliance-framework/workflows/.github/workflows/ci-policies.yml@835c15089172eb3a79e41b2a3dc35c97e9ddbc19 # a branch, for a trial
     permissions:
       actions: read
       contents: read
