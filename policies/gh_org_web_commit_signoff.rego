@@ -33,11 +33,14 @@ risk_templates := [{
 	},
 }]
 
-_settings := object.get(input, "settings", {})
+_web_commit_signoff_required := object.get(input, ["settings", "web_commit_signoff_required"], null)
 
-_web_commit_signoff_required := object.get(_settings, "web_commit_signoff_required", false)
+skip_reason := "Web commit sign-off data is unavailable (the plugin could not read it, or the token may lack permissions), cannot evaluate whether web commits must be signed off" if {
+	not is_boolean(_web_commit_signoff_required)
+}
 
 violation[{"id": "web_commit_signoff_not_required"}] if {
+	not skip_reason
 	not _web_commit_signoff_required
 }
 

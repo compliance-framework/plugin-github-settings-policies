@@ -8,7 +8,7 @@ auth:
   - { token: limited, permissions: { administration: none } }
 check:
   id: gh_org_web_commit_signoff
-  outcome: fail
+  outcome: skip
   agent: fails
   as: limited
   subject:

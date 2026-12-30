@@ -30,18 +30,26 @@ test_owner_count_exceeded if {
 }
 
 test_owner_count_missing_members if {
-	object.keys(violation) == {{"id": "owners_missing"}} with input as {}
+	count(violation) == 0 with input as {}
+	skip_reason with input as {}
 }
 
 test_owner_count_null_members if {
-	object.keys(violation) == {{"id": "owners_missing"}} with input as {"members": null}
+	count(violation) == 0 with input as {"members": null}
+	skip_reason with input as {"members": null}
 }
 
 test_owner_count_empty_members if {
-	object.keys(violation) == {{"id": "owners_missing"}} with input as {"members": []}
+	count(violation) == 0 with input as {"members": []}
+	skip_reason with input as {"members": []}
 }
 
-# The plugin never sends `owners`; reading it made this check fail for every organization.
+# The plugin never sends `owners`; reading it made this check wrong for every organization.
 test_owner_count_ignores_owners_key if {
-	object.keys(violation) == {{"id": "owners_missing"}} with input as {"owners": [{"login": "admin1"}]}
+	count(violation) == 0 with input as {"owners": [{"login": "admin1"}]}
+	skip_reason with input as {"owners": [{"login": "admin1"}]}
+}
+
+test_owner_count_does_not_skip if {
+	not skip_reason with input as {"members": [{"login": "admin1"}]}
 }

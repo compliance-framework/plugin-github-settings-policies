@@ -34,11 +34,14 @@ risk_templates := [{
 	},
 }]
 
-_settings := object.get(input, "settings", {})
+_members_can_create_repositories := object.get(input, ["settings", "members_can_create_repositories"], null)
 
-_members_can_create_repositories := object.get(_settings, "members_can_create_repositories", true)
+skip_reason := "Repository creation data is unavailable (the plugin could not read it, or the token may lack permissions), cannot evaluate whether members can create repositories" if {
+	not is_boolean(_members_can_create_repositories)
+}
 
 violation[{"id": "members_can_create_repos"}] if {
+	not skip_reason
 	_members_can_create_repositories
 }
 

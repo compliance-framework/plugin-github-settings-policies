@@ -8,7 +8,7 @@ auth:
   - { token: limited, permissions: { administration: none } }
 check:
   id: gh_org_members_can_create_repos
-  outcome: fail
+  outcome: skip
   agent: fails
   as: limited
   subject:

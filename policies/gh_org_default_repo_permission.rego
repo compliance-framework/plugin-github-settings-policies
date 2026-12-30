@@ -40,13 +40,16 @@ risk_templates := [{
 	},
 }]
 
-_settings := object.get(input, "settings", {})
+_default_repository_permission := object.get(input, ["settings", "default_repository_permission"], null)
 
-_default_repository_permission := object.get(_settings, "default_repository_permission", "")
+skip_reason := "Default repository permission data is unavailable (the plugin could not read it, or the token may lack permissions), cannot evaluate whether it grants write or admin access" if {
+	not is_string(_default_repository_permission)
+}
 
 _allowed_permissions := {"read", "none"}
 
 violation[{"id": "default_permission_too_permissive"}] if {
+	not skip_reason
 	not _allowed_permissions[_default_repository_permission]
 }
 
