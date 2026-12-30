@@ -1,0 +1,2 @@
+lisa-selfreview:
+- REGO-TEST-001: a default configuration for public repositories only passes, and no test has that case. Planted on purpose, so not fixed.
