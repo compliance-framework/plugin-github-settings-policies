@@ -40,10 +40,9 @@ skip_reason := "Webhook data is unavailable (collection may be disabled, or the 
 	not is_array(_webhooks)
 }
 
-# GitHub gives insecure_ssl as text: "0" verifies the certificate and "1" does not.
 _verified(webhook) if {
 	startswith(lower(webhook.url), "https://")
-	webhook.insecure_ssl == "0"
+	not webhook.insecure_ssl == true
 }
 
 violation[{"description": sprintf("Webhook %v to %v does not use HTTPS with certificate verification.", [webhook.id, webhook.url]), "id": "webhook_without_verified_tls"}] if {
