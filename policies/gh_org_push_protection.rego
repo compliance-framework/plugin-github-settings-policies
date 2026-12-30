@@ -24,7 +24,12 @@ risk_templates := [{
 	},
 }]
 
-_default_security_configs := object.get(input, "default_security_configs", [])
+_default_security_configs := object.get(input, "default_security_configs", null)
+
+# An empty list is an answer from GitHub (no default is set); anything that is not a list is missing data.
+skip_reason := "Default security configuration data is unavailable (the plugin version may not collect it, or the token may lack permissions), cannot evaluate push protection for new repositories" if {
+	not is_array(_default_security_configs)
+}
 
 _push_protection_enabled_for_all_new_repos if {
 	some config in _default_security_configs
@@ -53,8 +58,8 @@ _push_protection_config_summary := summary if {
 	summary := sprintf("Default security configurations found: [%v]", [concat(", ", entries)])
 }
 
-violation[{"description": sprintf("Secret scanning push protection is not enabled for all new repositories. Expected: an 'all' default configuration with secret_scanning_push_protection = 'enabled', or enabled defaults for both public and private/internal repositories. Current state: %v", [_push_protection_config_summary]), "id": "push_protection_not_default"}] if {
-	count(_default_security_configs) > 0
+violation[{"description": sprintf("Secret scanning push protection is not enabled for all new repositories. Expected: an 'all' default configuration with secret_scanning_push_protection = 'enabled', or enabled defaults for both public and private/internal repositories. Current state: %v", [_push_protection_config_summary]), "id": "push_protection_disabled"}] if {
+	not skip_reason
 	not _push_protection_enabled_for_all_new_repos
 }
 
