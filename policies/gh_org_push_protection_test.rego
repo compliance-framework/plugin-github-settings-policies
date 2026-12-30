@@ -5,7 +5,7 @@ test_pass_when_all_default_config_has_push_protection_enabled if {
 		"default_for_new_repos": "all",
 		"configuration": {
 			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "enabled",
+			"push_protection": "enabled",
 		},
 	}]}
 }
@@ -16,14 +16,14 @@ test_pass_when_public_and_private_internal_configs_have_push_protection_enabled 
 			"default_for_new_repos": "public",
 			"configuration": {
 				"name": "Baseline Security Profile",
-				"secret_scanning_push_protection": "enabled",
+				"push_protection": "enabled",
 			},
 		},
 		{
 			"default_for_new_repos": "private_and_internal",
 			"configuration": {
 				"name": "Private Repos Profile",
-				"secret_scanning_push_protection": "enabled",
+				"push_protection": "enabled",
 			},
 		},
 	]}
@@ -34,7 +34,7 @@ test_violate_when_only_public_config_has_push_protection_enabled if {
 		"default_for_new_repos": "public",
 		"configuration": {
 			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "enabled",
+			"push_protection": "enabled",
 		},
 	}]}
 }
@@ -45,14 +45,14 @@ test_violate_when_private_internal_config_has_push_protection_disabled if {
 			"default_for_new_repos": "public",
 			"configuration": {
 				"name": "Baseline Security Profile",
-				"secret_scanning_push_protection": "enabled",
+				"push_protection": "enabled",
 			},
 		},
 		{
 			"default_for_new_repos": "private_and_internal",
 			"configuration": {
 				"name": "Private Repos Profile",
-				"secret_scanning_push_protection": "disabled",
+				"push_protection": "disabled",
 			},
 		},
 	]}
@@ -83,7 +83,7 @@ test_violate_when_all_configs_have_push_protection_disabled if {
 		"default_for_new_repos": "public",
 		"configuration": {
 			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "disabled",
+			"push_protection": "disabled",
 		},
 	}]}
 }
@@ -93,7 +93,7 @@ test_violate_when_all_configs_have_push_protection_not_set if {
 		"default_for_new_repos": "all",
 		"configuration": {
 			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "not_set",
+			"push_protection": "not_set",
 		},
 	}]}
 }
@@ -103,7 +103,7 @@ test_violation_includes_config_details if {
 		"default_for_new_repos": "public",
 		"configuration": {
 			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "disabled",
+			"push_protection": "disabled",
 		},
 	}]}
 	count(v) > 0
@@ -117,14 +117,14 @@ test_no_skip_when_default_configs_present if {
 		"default_for_new_repos": "all",
 		"configuration": {
 			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "enabled",
+			"push_protection": "enabled",
 		},
 	}]}
 	not skip_reason with input as {"default_security_configs": [{
 		"default_for_new_repos": "all",
 		"configuration": {
 			"name": "Baseline Security Profile",
-			"secret_scanning_push_protection": "disabled",
+			"push_protection": "disabled",
 		},
 	}]}
 }

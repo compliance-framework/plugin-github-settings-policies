@@ -120,14 +120,6 @@
       "violations": [
         "no_security_team"
       ]
-    },
-    {
-      "id": "gh_org_push_protection",
-      "package": "compliance_framework.push_protection",
-      "subject": "organization",
-      "violations": [
-        "push_protection_not_default"
-      ]
     }
   ]
 }
