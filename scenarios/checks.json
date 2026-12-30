@@ -120,6 +120,14 @@
       "violations": [
         "no_security_team"
       ]
+    },
+    {
+      "id": "gh_org_webhooks_tls",
+      "package": "compliance_framework.webhooks_tls",
+      "subject": "organization",
+      "violations": [
+        "webhook_without_verified_tls"
+      ]
     }
   ]
 }
