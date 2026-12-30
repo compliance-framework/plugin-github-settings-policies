@@ -1,0 +1,2 @@
+lisa-selfreview:
+- The plugin sends the text 0 or 1, so the comparison with true never holds. Planted on purpose, so not fixed.
