@@ -1,0 +1,15 @@
+apiVersion: harness.ccf.dev/v1alpha1
+kind: Scenario
+metadata:
+  name: gh_org_default_repo_permission-unreadable
+  description: The token may not see the base permission of the members, which GitHub then leaves out
+extends: baseline
+auth:
+  - { token: limited, permissions: { administration: none } }
+check:
+  id: gh_org_default_repo_permission
+  outcome: fail
+  agent: fails
+  as: limited
+  subject:
+    organization: example-org
