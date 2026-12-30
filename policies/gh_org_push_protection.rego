@@ -60,7 +60,7 @@ _push_protection_config_summary := summary if {
 
 violation[{"description": sprintf("Secret scanning push protection is not enabled for all new repositories. Expected: an 'all' default configuration with secret_scanning_push_protection = 'enabled', or enabled defaults for both public and private/internal repositories. Current state: %v", [_push_protection_config_summary]), "id": "push_protection_not_default"}] if {
 	not skip_reason
-	not _push_protection_enabled_for_all_new_repos
+	_push_protection_enabled_for_all_new_repos
 }
 
 title := "Secret scanning push protection is enabled for new repositories in the organization"
