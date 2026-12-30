@@ -33,7 +33,18 @@ skip_reason := "Default security configuration data is unavailable (the plugin v
 
 _push_protection_enabled_for_all_new_repos if {
 	some config in _default_security_configs
+	config.default_for_new_repos == "all"
 	config.configuration.secret_scanning_push_protection == "enabled"
+}
+
+_push_protection_enabled_for_all_new_repos if {
+	some public_config in _default_security_configs
+	public_config.default_for_new_repos == "public"
+	public_config.configuration.secret_scanning_push_protection == "enabled"
+
+	some private_config in _default_security_configs
+	private_config.default_for_new_repos == "private_and_internal"
+	private_config.configuration.secret_scanning_push_protection == "enabled"
 }
 
 _push_protection_config_summary := summary if {
@@ -47,7 +58,7 @@ _push_protection_config_summary := summary if {
 	summary := sprintf("Default security configurations found: [%v]", [concat(", ", entries)])
 }
 
-violation[{"description": sprintf("Secret scanning push protection is not enabled for all new repositories. Expected: an 'all' default configuration with secret_scanning_push_protection = 'enabled', or enabled defaults for both public and private/internal repositories. Current state: %v", [_push_protection_config_summary]), "id": "push_protection_not_default"}] if {
+violation[{"description": sprintf("Secret scanning push protection is not enabled for all new repositories. Expected: an 'all' default configuration with secret_scanning_push_protection = 'enabled', or enabled defaults for both public and private/internal repositories. Current state: %v", [_push_protection_config_summary]), "id": "push_protection_disabled"}] if {
 	not skip_reason
 	not _push_protection_enabled_for_all_new_repos
 }
